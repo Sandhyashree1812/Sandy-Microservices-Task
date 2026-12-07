@@ -1,355 +1,294 @@
-# Microservices-Task
-
-## Overview
-This document provides details on testing various services after running the `docker-compose` file. These services include User, Product, Order, and Gateway Services. Each service has its own endpoints for testing purposes.
-
----
-
-## Services and Endpoints
-
-### **User Service**
-- **Base URL:** `http://localhost:3000`
-- **Endpoints:**
-  - **List Users:**  
-    ```
-    curl http://localhost:3000/users
-    ```
-    Or open in your browser: [http://localhost:3000/users](http://localhost:3000/users)
-
----
-
-### **Product Service**
-- **Base URL:** `http://localhost:3001`
-- **Endpoints:**
-  - **List Products:**  
-    ```
-    curl http://localhost:3001/products
-    ```
-    Or open in your browser: [http://localhost:3001/products](http://localhost:3001/products)
-
----
-
-### **Order Service**
-- **Base URL:** `http://localhost:3002`
-- **Endpoints:**
-  - **List Orders:**  
-    ```
-    curl http://localhost:3002/orders
-    ```
-    Or open in your browser: [http://localhost:3002/orders](http://localhost:3002/orders)
 
----
+## 1. Project Title: Microservices Deployment Using Kubernetes
 
-### **Gateway Service**
-- **Base URL:** `http://localhost:3003/api`
-- **Endpoints:**
-  - **Users:**  
-    ```
-    curl http://localhost:3003/api/users
-    ```
-  - **Products:**  
-    ```
-    curl http://localhost:3003/api/products
-    ```
-  - **Orders:**  
-    ```
-    curl http://localhost:3003/api/orders
-    ```
+============================================================== 
 
----
+## 2. Project overview
 
-## Instructions
-1. Start all services using the `docker-compose` file:
-   ```
-   docker-compose up
-   ```
-2. Once the services are running, use the above endpoints to verify the functionality.
+The objective is to deploy a multi-service application using Kubernetes.
 
-Happy testing! 
+Our application consists of four independent Node.js microservices:
+- User Service
+- Product Service
+- Order Service
+- Gateway Service
+Each service performs a specific responsibility. Rather than running the application as one large monolithic application, we separate functionality into independently deployable services.
 
-============================================= 
+We will containerize the services using Docker and deploy them on a local Kubernetes cluster using Minikube. 
 
+----------------------------------------------------------------- 
 
-Microservices Testing Assignment
+Notes:
+What problem does this project solve?
+Without orchestration, developers must manually start services, manage ports, ensure services can communicate, restart failed applications, and scale them.
 
-================================ 
+Kubernetes helps automate these responsibilities through:
+- Deployment management
+- Container scheduling
+- Service discovery
+- Health monitoring
+- Restarting failed containers
+- Scaling replicas
+- Controlled rolling updates
 
-Overview:
-This project containerizes four Node.js microservices using Docker and Docker Compose. The services communicate over a shared Docker bridge network, and the Gateway Service provides a single entry point for accessing the User, Product, and Order Services.
+--------------------------------------------------------------------------- 
 
+3. Project architecture
 
 
+   <img width="503" height="251" alt="image" src="https://github.com/user-attachments/assets/04f37aa4-c1d4-4fb1-ad4f-ce4c5f6f7d28" />
 
-## Project Workflow
 
-```text
+---------------------------------------------------------------------
 
-Developer
-   |
-   v
-Create Microservices
-   |
-   v
-Build Docker Images
-   |
-   v
-Configure Docker Compose
-   |
-   v
-Run All Containers
-   |
-   v
-Test APIs Through Gateway
-   |
-   v
-Verify Service Communication
-   |
-   v
-Capture Screenshots
-   |
-   v
-Update README and Push to GitHub
-   |
-   v
-Submit Project on LMS
-```
+4. Understanding the architecture
 
 
-=========================================== 
+<img width="1793" height="1254" alt="image" src="https://github.com/user-attachments/assets/5b429177-b0d5-4600-8b75-10aa083a2c74" /> 
 
 
-=============================
+Components
 
-Steps:
+Component              	Port	                Responsibility
+User Service	          3000	                Provides user information
+Product Service        	3001	                Provides product information
+Order Service	          3002	                Handles order requests
+Gateway Service	        3003	                Routes requests to backend services
 
-=================================
+--------------------------------------------------------------------------- 
 
-Step 1: Clone the Repo
---------------------
+Notes:
+Request flow example
+Suppose a client wants user details.
+1. Client requests /api/users.
+2. Request reaches Gateway Service on port 3003.
+3. Gateway calls User Service using Kubernetes DNS:
+   http://user-service:3000/users
+4. User Service responds with user information.
+5. Gateway returns the response to the client.
+Similarly:
+- /api/products → Product Service
+- /api/orders → Order Service
+Important: The Gateway is the entry point. Backend services communicate internally through Kubernetes Services and DNS rather than relying on hardcoded container IP addresses.
 
-run: git clone the Url
+------------------------------------------------------------------------------ 
 
-run: git clone https://github.com/Sandhyashree1812/Sandy-Microservices-Task.git
-cd Sandy-Microservices-Task/Microservices
 
-<img width="578" height="157" alt="image" src="https://github.com/user-attachments/assets/8d5ac6c5-448a-4bda-826a-86119480c7dd" />
+5. Technologies used
 
+. Docker: 
+  Packages each microservice into a container image. 
 
-Step 2: Create in each services a file named: Dockerfile with the below code and Port numbers should be added for each service.
-eg: EXPOSE 3000 for User Service
+. Kubernetes: 
+  Orchestrates and manages containers.
 
----------------------- 
-Dockerfile:
---------------
-FROM node:22-alpine
-WORKDIR /app
-COPY package*.json ./
-RUN npm install
-COPY . .
-EXPOSE PORT_NUMBER
-CMD ["node", "app.js"]
+. Minikube
+  Runs a local Kubernetes cluster.
 
-==========================
-note: each service uses its own port
+. Node.js / Express
+  Implements the application microservices.  
+  
 
+  Technology	                Why we're using it
+  -----------                -----------------------  
+  Docker	                    Build and package images
+  Kubernetes	                Deploy, monitor, restart and scale containers
+  Minikube	                  Local Kubernetes environment
+  kubectl	                    Interact with the cluster
+  YAML	                      Define Deployments and Services
+  GitHub	                    Source code and project submission
 
-
-Services and Endpoints:
--------------------------
-
-The actual routes/ports are:
-
-Service	                                      Internal port	Endpoint
-------------------------------------------------------------------------
-User Service	                                   3000	/users
-Product Service	                                 3001	/products
-Order Service	                                   3002	/orders
-Gateway Service                                  3003	/health, /api/users, /api/products, /api/orders
-
-
-============================== 
-
-Step 3: Create a file under Microservices: docker-compose.yml 
-
-Paste the below code:
-
-services:
-  user-service:
-    build: ./user-service
-    ports:
-      - "3000:3000"
-    networks:
-      - microservices-network
-
-  product-service:
-    build: ./product-service
-    ports:
-      - "3001:3001"
-    networks:
-      - microservices-network
-
-  order-service:
-    build: ./order-service
-    ports:
-      - "3002:3002"
-    networks:
-      - microservices-network
-
-  gateway-service:
-    build: ./gateway-service
-    ports:
-      - "3003:3003"
-    depends_on:
-      - user-service
-      - product-service
-      - order-service
-    networks:
-      - microservices-network
-
-networks:
-  microservices-network:
-    driver: bridge
----------------------------- 
-
-Step 4: Build and start the application
-
-Run: docker --version
-
-<img width="404" height="29" alt="image" src="https://github.com/user-attachments/assets/e7ced0de-9435-432c-96a3-1a67e47c78d3" />
-
-
-Run: docker compose config
-
-<img width="638" height="363" alt="image" src="https://github.com/user-attachments/assets/2eebfc69-6603-4913-837b-04b50380449d" />
-
-Run: docker compose up --build -d 
-
-
-<img width="622" height="313" alt="image" src="https://github.com/user-attachments/assets/32d675c0-4476-4b46-8a0d-b29b35e21d9b" />
-
-
-<img width="639" height="173" alt="image" src="https://github.com/user-attachments/assets/ff2da45d-bc00-4b0f-a4e8-121b08e1fc88" />
-
-
-Run: docker compose ps
-
-
-<img width="627" height="161" alt="image" src="https://github.com/user-attachments/assets/e29aec2f-2280-4dee-9279-b204ba6bdc84" />
-
-
-
-Step 5: Test the Gateway 
-
-----------------------------------------
-
-Gateway API URLs are:
-
-Health check: http://localhost:3003/health
-
-Users: http://localhost:3003/api/users
-
-Products: http://localhost:3003/api/products
-
-Orders: http://localhost:3003/api/orders
-
------------------------------------------------------ 
-
-Test the Services:
-
-in browser: open http://localhost:3003/health
-
-
-<img width="302" height="114" alt="image" src="https://github.com/user-attachments/assets/ba406ee0-63d1-4761-b06c-d47d80fc8be6" />
-
-
-Open: http://localhost:3003/api/users
-
-<img width="403" height="143" alt="image" src="https://github.com/user-attachments/assets/874d13a7-9b94-4ad9-a57b-535d85a99e55" />
-
-
-Open http://localhost:3003/api/products
-
-
-<img width="559" height="188" alt="image" src="https://github.com/user-attachments/assets/3975c83c-eb24-4288-8901-d958287a87e1" />
+-----------------------------------------------------------------------------
+
+
+6. Kubernetes concepts in this project
+
+Concept	                                        Purpose
+Pod	                                            Runs one or more containers
+Deployment	                                    Manages replicas and application updates
+Service	                                        Provides stable networking and DNS
+ClusterIP	                                      Internal service communication
+Readiness                                       Probe	Determines whether a container can receive traffic
+Liveness Probe	                                Determines whether a container should be restarted
+Resource Requests	                              Declares resources needed for scheduling
+Resource Limits	                                Restricts maximum resource consumption
+Ingress	                                        Optional HTTP routing into the cluster
+
+------------------------------------------------------------------------------------- 
+
+7. Project implementation phases
+   
+1. Phase 1 — Understand the existing application
+   Inspect the four microservices, endpoints, Dockerfiles, and dependencies.
+
+2. Phase 2 — Environment setup
+   Start Docker Desktop, install Minikube, and verify Kubernetes.
+   
+4. Phase 3 — Docker images
+   Build images for all four services and load them into Minikube.
+   
+6. Phase 4 — Kubernetes Deployments
+   Create deployment manifests with replicas, labels, resources, environment variables and probes.
+   
+8. Phase 5 — Kubernetes Services
+   Create ClusterIP Services and establish internal DNS-based communication.
+   
+10. Phase 6 — Deploy and validate
+   Apply YAML, inspect Pods, test health endpoints and gateway routes.
+
+12. Phase 7 — Optional Ingress
+   Configure external routing if time and environment permit.
+
+14. Phase 8 — Documentation and submission
+   README, screenshots, troubleshooting, and submission ZIP. 
+
+-------------------------------------------------------------------------------- 
+
+8. Final deliverable structure
+
+   Kubernetes-Assessment/
+│
+├── Microservices/
+│   ├── user-service/
+│   ├── product-service/
+│   ├── order-service/
+│   ├── gateway-service/
+│   └── docker-compose.yml
+│
+└── submission/
+    ├── deployments/
+    │   ├── user-deployment.yaml
+    │   ├── product-deployment.yaml
+    │   ├── order-deployment.yaml
+    │   └── gateway-deployment.yaml
+    │
+    ├── services/
+    │   ├── user-service.yaml
+    │   ├── product-service.yaml
+    │   ├── order-service.yaml
+    │   └── gateway-service.yaml
+    │
+    ├── ingress/
+    ├── screenshots/
+    └── README.md
+
+
+--------------------------------------------------------
+
+Phase 1 — Inspect the application 
+
+====================================
+
+Step 1: Navigate to project
 
 Run:
-Invoke-RestMethod http://localhost:3003/health
-Invoke-RestMethod http://localhost:3003/api/users
-Invoke-RestMethod http://localhost:3003/api/products
+cd C:\Users\sandy\Kubernetes-Assessment\Microservices
 
+--------------------------------------- 
 
+Step 2: Check the four services
+Get-ChildItem
 
+<img width="582" height="247" alt="image" src="https://github.com/user-attachments/assets/cf94ed58-af2f-4822-9e84-fb58a8fa9c6d" />
 
-<img width="635" height="284" alt="image" src="https://github.com/user-attachments/assets/799b0808-5136-42c7-891b-9e2285d10498" />
+------------------------------------ 
 
-
-Run: Invoke-RestMethod http://localhost:3003/api/orders
-This gives an empty list.
-
-Let's create a Test order.
-
-Step 6: Create a test order
-
---------------------------- 
-
-Run: 
-$body = @{
-    userId = 1
-    productId = 1
-} | ConvertTo-Json
-
-Invoke-RestMethod `
-    -Uri http://localhost:3003/api/orders `
-    -Method Post `
-    -ContentType "application/json" `
-    -Body $body
-
----------------------------------------- 
-
-
-<img width="642" height="191" alt="image" src="https://github.com/user-attachments/assets/675323ae-c4ab-4da0-91d9-3c025cbacd46" />
-
-
-Step 7: Retrieve the orders: 
-
-Run:  Invoke-RestMethod http://localhost:3003/api/orders 
-
-
-<img width="629" height="93" alt="image" src="https://github.com/user-attachments/assets/94f4f5fe-d45d-4a4c-9dbc-faefc6cf30aa" />
-
-
-Step 8: Verify all four containers
-
-Run:  docker compose ps
-
-<img width="635" height="161" alt="image" src="https://github.com/user-attachments/assets/6b357621-de63-4806-b4e5-1ad92459ff60" /> 
-
-Stop the allocation:
-
-Run: docker compose down
-
-Step 9: Update and push your GitHub repository
+Step 3: Verify application files
 
 Run:
-git status
-
-<img width="551" height="211" alt="image" src="https://github.com/user-attachments/assets/8f29b11d-2bcd-4423-958c-704e6de3ced9" />
+Get-ChildItem user-service 
 
 
-
-Run: git add .
-Run: git commit -m "Containerize microservices using Docker Compose"
+<img width="560" height="198" alt="image" src="https://github.com/user-attachments/assets/de06dc26-ee64-4867-89af-a3bcfbe9d61a" />
 
 
-<img width="645" height="209" alt="image" src="https://github.com/user-attachments/assets/da94cac6-fd5d-4162-b288-4e349a2cc521" />
+Run:
+Get-ChildItem product-service
 
 
-Run: git push origin main
-
-<img width="492" height="149" alt="image" src="https://github.com/user-attachments/assets/d3c62cae-1f04-4625-aaf2-3b9351de3d57" />
+<img width="488" height="173" alt="image" src="https://github.com/user-attachments/assets/7027e348-1b7f-482b-a946-c9561ed2bad6" />
 
 
 
-Run: git status
+Run:
+Get-ChildItem order-service 
 
-<img width="414" height="80" alt="image" src="https://github.com/user-attachments/assets/6cb19fd1-bf25-4f52-84b7-5847ac529d73" />
+
+<img width="557" height="172" alt="image" src="https://github.com/user-attachments/assets/941d5f56-e066-4329-b7d9-7214f971b19f" />
+
+
+
+Run:
+Get-ChildItem gateway-service
+
+
+<img width="494" height="199" alt="image" src="https://github.com/user-attachments/assets/48267b08-5e7b-4738-bbb6-e1f8eb464e55" />
+
+
+
+---------------------------------------------------- 
+
+Step 4: Understanding existing endpoints
+
+Service	                      Endpoint	          Port
+User	                        /users	            3000
+Product	                      /products	          3001
+Order	                        /orders	            3002
+Gateway	                      /api/users	        3003
+Gateway	                      /api/products	      3003
+Gateway	                      /api/orders	        3003
+
+note: Each service also has /health.
+
+Notes:
+Why this phase? We verify that the application already exists and avoid rewriting working code.
+
+----------------------------------------------------------
+
+Phase 2 — Environment setup 
+
+=============================== 
+
+We need Docker Desktop and Minikube.
+
+
+. First verify Docker Desktop is running:
+Run: docker ps 
+
+<img width="410" height="62" alt="image" src="https://github.com/user-attachments/assets/6d25a3b7-96c8-4de5-b7ea-205a8f1acf09" />
+
+-----------------------------------------
+
+. Then check:
+Run: minikube version 
+
+<img width="613" height="131" alt="image" src="https://github.com/user-attachments/assets/f9ddc3d9-9f0e-4b08-9d43-ea02223e741d" />
+
+------------------------------------------- 
+
+. If Minikube is missing:
+Run: winget install -e --id Kubernetes.minikube 
+
+
+<img width="644" height="227" alt="image" src="https://github.com/user-attachments/assets/5c48156d-e3df-4b7e-81ef-aa50af1b9a72" />
+
+It is installed successfully. 
+
+-------------------------------------------------
+
+. Verify:
+Run: minikube version 
+
+<img width="499" height="68" alt="image" src="https://github.com/user-attachments/assets/298fa465-3f88-4098-944c-e7a083cf0128" />
+
+---------------------------------------------
+
+. Start the cluster:
+minikube start --driver=docker 
+
+
+Verify:
+kubectl get nodes
+
+
+Expected node status: Ready.
