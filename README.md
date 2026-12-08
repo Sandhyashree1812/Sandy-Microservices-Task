@@ -1,4 +1,4 @@
-HEAD
+
 
 =======
 # Sandy-Microservices-Task
@@ -18,7 +18,7 @@ The application consists of User, Product, Order, and Gateway Services. Each ser
 - Implement an API Gateway.
 - Test service endpoints and inter-service communication.
 - Document the implementation and testing process.
->>>>>>> e1fcc4d (Improve microservices project documentation)
+
 
 ## 1. Project Title: Microservices Deployment Using Kubernetes
 
@@ -487,7 +487,7 @@ spec:
           initialDelaySeconds: 10
           periodSeconds: 20
 ---
-HEAD
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -1018,11 +1018,11 @@ Invoke-RestMethod http://localhost:3003/api/users
 
 Invoke-RestMethod http://localhost:3003/api/products
 ```
->>>>>>> e1fcc4d (Improve microservices project documentation)
+
 
 ![PowerShell API testing](https://github.com/user-attachments/assets/799b0808-5136-42c7-891b-9e2285d10498)
 
-HEAD
+
 ------------------------------------------------------------------- 
 
 Check:
@@ -1071,21 +1071,21 @@ Invoke-RestMethod `
 ```
 
 ![Order creation](https://github.com/user-attachments/assets/675323ae-c4ab-4da0-91d9-3c025cbacd46)
->>>>>>> e1fcc4d (Improve microservices project documentation)
+
 
 ### Step 3: Retrieve Orders
 
-HEAD
+
 <img width="455" height="83" alt="image" src="https://github.com/user-attachments/assets/04e834dd-da81-42b4-9c4b-34802fdcae1c" />
 =======
 ```powershell
 Invoke-RestMethod http://localhost:3003/api/orders
 ```
->>>>>>> e1fcc4d (Improve microservices project documentation)
+
 
 ![Retrieved orders](https://github.com/user-attachments/assets/94f4f5fe-d45d-4a4c-9dbc-faefc6cf30aa)
 
-HEAD
+
 ------------------------------- 
 
 Run:
@@ -1124,11 +1124,11 @@ git status
 ```
 
 ![Git status](https://github.com/user-attachments/assets/8f29b11d-2bcd-4423-958c-704e6de3ced9)
->>>>>>> e1fcc4d (Improve microservices project documentation)
+
 
 Stage and commit changes:
 
-HEAD
+
 Expected: four Deployments, four Pods showing Running (and eventually 1/1 Ready), and four ClusterIP Services.
 
 ---------------------------------- 
@@ -1142,11 +1142,11 @@ git commit -m "Containerize microservices using Docker Compose"
 ```
 
 ![Git commit](https://github.com/user-attachments/assets/da94cac6-fd5d-4162-b288-4e349a2cc521)
->>>>>>> e1fcc4d (Improve microservices project documentation)
+
 
 Push changes:
 
-HEAD
+
 <img width="611" height="422" alt="image" src="https://github.com/user-attachments/assets/14ffe0cf-acb3-4273-a266-8627aa962341" /> 
 
 <img width="563" height="390" alt="image" src="https://github.com/user-attachments/assets/f84364ee-e4f4-4d90-99af-db2c9fdb0140" />
@@ -1166,11 +1166,11 @@ HEAD
 ```powershell
 git push origin main
 ```
->>>>>>> e1fcc4d (Improve microservices project documentation)
+
 
 ![Git push](https://github.com/user-attachments/assets/d3c62cae-1f04-4625-aaf2-3b9351de3d57)
 
-HEAD
+
 -------------------------------------------------------------------- 
 =======
 Verify:
@@ -1178,11 +1178,11 @@ Verify:
 ```powershell
 git status
 ```
->>>>>>> e1fcc4d (Improve microservices project documentation)
+
 
 ![Git repository status](https://github.com/user-attachments/assets/6cb19fd1-bf25-4f52-84b7-5847ac529d73)
 
-HEAD
+
 Phase 6 — Test the application 
 
 ============================================== 
@@ -1354,4 +1354,4 @@ https://github.com/Sandhyashree1812/Sandy-Microservices-Task
 ---
 
 **Project:** Microservices Containerization Using Docker and Docker Compose
->>>>>>> e1fcc4d (Improve microservices project documentation)
+
