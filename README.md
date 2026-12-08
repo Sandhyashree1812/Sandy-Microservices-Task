@@ -200,13 +200,35 @@ The deployment manifests define one replica per service, image names/tags, conta
 
 Start port-forwarding in one PowerShell window and leave it running:
 
-```powershell
+
+Run: 
 kubectl port-forward svc/gateway-service 3003:3003
-```
 
-In another window:
 
-```powershell
+<img width="530" height="42" alt="image" src="https://github.com/user-attachments/assets/261fe663-39a7-43df-b5a1-01255dfe0817" />
+
+. In another powershell window:
+Run:
+Invoke-RestMethod http://localhost:3003/api/users
+
+
+<img width="531" height="80" alt="image" src="https://github.com/user-attachments/assets/5bd922f6-fa91-4c76-b5c2-8222a8155f60" />
+
+Run:
+Invoke-RestMethod http://localhost:3003/api/products 
+
+<img width="534" height="92" alt="image" src="https://github.com/user-attachments/assets/a20cc1ac-3894-46e5-b0bd-2648c30ff0ea" />
+
+Run:
+Invoke-RestMethod http://localhost:3003/api/orders 
+
+<img width="539" height="40" alt="image" src="https://github.com/user-attachments/assets/4af4e1c8-07c6-4abe-ba4b-2d3c90a6d20b" />
+
+
+
+
+
+Run:
 curl.exe http://localhost:3003/health
 curl.exe http://localhost:3003/api/users
 curl.exe http://localhost:3003/api/products
