@@ -1,4 +1,24 @@
+HEAD
 
+=======
+# Sandy-Microservices-Task
+
+## 1. Project Overview
+
+This project demonstrates containerization and deployment of four Node.js microservices using Docker and Docker Compose.
+
+The application consists of User, Product, Order, and Gateway Services. Each service runs independently in its own container, and the Gateway Service provides a single entry point to access the backend services.
+
+### Objectives
+
+- Develop and containerize four Node.js microservices.
+- Create Dockerfiles for individual services.
+- Configure Docker Compose.
+- Establish communication between containers using a shared Docker bridge network.
+- Implement an API Gateway.
+- Test service endpoints and inter-service communication.
+- Document the implementation and testing process.
+>>>>>>> e1fcc4d (Improve microservices project documentation)
 
 ## 1. Project Title: Microservices Deployment Using Kubernetes
 
@@ -467,6 +487,7 @@ spec:
           initialDelaySeconds: 10
           periodSeconds: 20
 ---
+HEAD
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -677,8 +698,331 @@ Run:
 kubectl apply -f submission/deployments/ 
 
 <img width="539" height="82" alt="image" src="https://github.com/user-attachments/assets/2ed2ebfd-1f0e-4f95-bc63-d5bab8960d89" /> 
+=======
 
+## 2. Architecture
 
+```text
+                 Client
+                   |
+                   v
+           Gateway Service
+             Port 3003
+                   |
+        +----------+----------+
+        |          |          |
+        v          v          v
+   User Service Product     Order
+    Port 3000    Service    Service
+                 Port 3001  Port 3002
+```
+
+All services communicate over the Docker bridge network:
+
+`microservices-network`
+
+---
+
+## 3. Technology Stack
+
+- Node.js
+- Express.js
+- Docker
+- Docker Compose
+- Git
+- GitHub
+- PowerShell
+
+---
+
+## 4. Project Structure
+
+```text
+Sandy-Microservices-Task/
+│
+├── Microservices/
+│   ├── gateway-service/
+│   │   ├── Dockerfile
+│   │   ├── app.js
+│   │   └── package.json
+│   │
+│   ├── order-service/
+│   │   ├── Dockerfile
+│   │   ├── app.js
+│   │   └── package.json
+│   │
+│   ├── product-service/
+│   │   ├── Dockerfile
+│   │   ├── app.js
+│   │   └── package.json
+│   │
+│   ├── user-service/
+│   │   ├── Dockerfile
+│   │   ├── app.js
+│   │   └── package.json
+│   │
+│   ├── Screenshots/
+│   └── docker-compose.yml
+│
+├── README.md
+├── README-backup.md
+├── LICENSE
+└── .gitignore
+```
+
+---
+
+## 5. Services and Endpoints
+
+| Service | Port | Endpoint |
+|---|---:|---|
+| User Service | 3000 | `/users` |
+| Product Service | 3001 | `/products` |
+| Order Service | 3002 | `/orders` |
+| Gateway Service | 3003 | `/health`, `/api/users`, `/api/products`, `/api/orders` |
+
+### User Service
+
+Base URL: `http://localhost:3000`
+
+List users:
+
+```bash
+curl http://localhost:3000/users
+```
+
+Browser:
+
+http://localhost:3000/users
+
+### Product Service
+
+Base URL: `http://localhost:3001`
+
+List products:
+
+```bash
+curl http://localhost:3001/products
+```
+
+Browser:
+
+http://localhost:3001/products
+
+### Order Service
+
+Base URL: `http://localhost:3002`
+
+List orders:
+
+```bash
+curl http://localhost:3002/orders
+```
+
+Browser:
+
+http://localhost:3002/orders
+
+### Gateway Service
+
+Base URL: `http://localhost:3003`
+
+Health check:
+
+```bash
+curl http://localhost:3003/health
+```
+
+Users:
+
+```bash
+curl http://localhost:3003/api/users
+```
+
+Products:
+
+```bash
+curl http://localhost:3003/api/products
+```
+
+Orders:
+
+```bash
+curl http://localhost:3003/api/orders
+```
+
+---
+
+## 6. Implementation Steps
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/Sandhyashree1812/Sandy-Microservices-Task.git
+```
+
+Navigate to the Microservices directory:
+
+```bash
+cd Sandy-Microservices-Task/Microservices
+```
+
+![Repository setup](https://github.com/user-attachments/assets/8d5ac6c5-448a-4bda-826a-86119480c7dd)
+
+### Step 2: Create Dockerfiles
+
+Each microservice contains its own Dockerfile.
+
+Example Dockerfile:
+
+```dockerfile
+FROM node:22-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm install
+
+COPY . .
+
+EXPOSE PORT_NUMBER
+
+CMD ["node", "app.js"]
+```
+
+Replace `PORT_NUMBER` with the respective service port.
+
+| Service | Port |
+|---|---:|
+| User | 3000 |
+| Product | 3001 |
+| Order | 3002 |
+| Gateway | 3003 |
+
+### Step 3: Configure Docker Compose
+
+Create `docker-compose.yml` inside the Microservices directory.
+
+```yaml
+services:
+  user-service:
+    build: ./user-service
+    ports:
+      - "3000:3000"
+    networks:
+      - microservices-network
+
+  product-service:
+    build: ./product-service
+    ports:
+      - "3001:3001"
+    networks:
+      - microservices-network
+
+  order-service:
+    build: ./order-service
+    ports:
+      - "3002:3002"
+    networks:
+      - microservices-network
+
+  gateway-service:
+    build: ./gateway-service
+    ports:
+      - "3003:3003"
+    depends_on:
+      - user-service
+      - product-service
+      - order-service
+    networks:
+      - microservices-network
+
+networks:
+  microservices-network:
+    driver: bridge
+```
+
+This configuration creates a shared network for communication between the services.
+
+---
+
+## 7. Build and Start the Application
+
+Verify Docker installation:
+
+```powershell
+docker --version
+```
+
+Validate the Compose configuration:
+
+```powershell
+docker compose config
+```
+
+![Docker Compose configuration validation](https://github.com/user-attachments/assets/2eebfc69-6603-4913-837b-04b50380449d)
+
+Build and start the services:
+
+```powershell
+docker compose up --build -d
+```
+
+![Docker Compose build](https://github.com/user-attachments/assets/32d675c0-4476-4b46-8a0d-b29b35e21d9b)
+
+![Containers started](https://github.com/user-attachments/assets/ff2da45d-bc00-4b0f-a4e8-121b08e1fc88)
+
+Check running containers:
+
+```powershell
+docker compose ps
+```
+
+![Running containers](https://github.com/user-attachments/assets/e29aec2f-2280-4dee-9279-b204ba6bdc84)
+
+---
+
+## 8. Gateway Testing
+
+### Health Check
+
+Open:
+
+http://localhost:3003/health
+
+![Gateway health check](https://github.com/user-attachments/assets/ba406ee0-63d1-4761-b06c-d47d80fc8be6)
+
+### Retrieve Users
+
+Open:
+
+http://localhost:3003/api/users
+
+![User API response](https://github.com/user-attachments/assets/874d13a7-9b94-4ad9-a57b-535d85a99e55)
+
+### Retrieve Products
+
+Open:
+
+http://localhost:3003/api/products
+
+![Product API response](https://github.com/user-attachments/assets/3975c83c-eb24-4288-8901-d958287a87e1)
+
+### PowerShell API Testing
+
+```powershell
+Invoke-RestMethod http://localhost:3003/health
+
+Invoke-RestMethod http://localhost:3003/api/users
+
+Invoke-RestMethod http://localhost:3003/api/products
+```
+>>>>>>> e1fcc4d (Improve microservices project documentation)
+
+![PowerShell API testing](https://github.com/user-attachments/assets/799b0808-5136-42c7-891b-9e2285d10498)
+
+HEAD
 ------------------------------------------------------------------- 
 
 Check:
@@ -692,27 +1036,117 @@ kubectl get deployments
 
 Run: 
 kubectl get pods 
+=======
+---
 
+## 9. Order Creation and Retrieval
 
+### Step 1: Retrieve Existing Orders
+
+```powershell
+Invoke-RestMethod http://localhost:3003/api/orders
+```
+
+Initially, the orders endpoint returned an empty list.
+
+### Step 2: Create a Test Order
+
+Create a request body:
+
+```powershell
+$body = @{
+    userId = 1
+    productId = 1
+} | ConvertTo-Json
+```
+
+Send the POST request:
+
+```powershell
+Invoke-RestMethod `
+    -Uri http://localhost:3003/api/orders `
+    -Method Post `
+    -ContentType "application/json" `
+    -Body $body
+```
+
+![Order creation](https://github.com/user-attachments/assets/675323ae-c4ab-4da0-91d9-3c025cbacd46)
+>>>>>>> e1fcc4d (Improve microservices project documentation)
+
+### Step 3: Retrieve Orders
+
+HEAD
 <img width="455" height="83" alt="image" src="https://github.com/user-attachments/assets/04e834dd-da81-42b4-9c4b-34802fdcae1c" />
+=======
+```powershell
+Invoke-RestMethod http://localhost:3003/api/orders
+```
+>>>>>>> e1fcc4d (Improve microservices project documentation)
 
+![Retrieved orders](https://github.com/user-attachments/assets/94f4f5fe-d45d-4a4c-9dbc-faefc6cf30aa)
 
+HEAD
 ------------------------------- 
 
 Run:
 kubectl get services
 
 <img width="505" height="109" alt="image" src="https://github.com/user-attachments/assets/3780dd59-d5be-47a1-a828-245083680b17" />
+=======
+---
 
+## 10. Verify Containers
 
+Run:
+
+```powershell
+docker compose ps
+```
+
+This verifies the container status and port mappings.
+
+![Container verification](https://github.com/user-attachments/assets/6b357621-de63-4806-b4e5-1ad92459ff60)
+
+Stop the application:
+
+```powershell
+docker compose down
+```
+
+---
+
+## 11. GitHub Workflow
+
+Check repository status:
+
+```powershell
+git status
+```
+
+![Git status](https://github.com/user-attachments/assets/8f29b11d-2bcd-4423-958c-704e6de3ced9)
+>>>>>>> e1fcc4d (Improve microservices project documentation)
+
+Stage and commit changes:
+
+HEAD
 Expected: four Deployments, four Pods showing Running (and eventually 1/1 Ready), and four ClusterIP Services.
 
 ---------------------------------- 
 
 Run:
 kubectl describe pods
+=======
+```powershell
+git add .
+git commit -m "Containerize microservices using Docker Compose"
+```
 
+![Git commit](https://github.com/user-attachments/assets/da94cac6-fd5d-4162-b288-4e349a2cc521)
+>>>>>>> e1fcc4d (Improve microservices project documentation)
 
+Push changes:
+
+HEAD
 <img width="611" height="422" alt="image" src="https://github.com/user-attachments/assets/14ffe0cf-acb3-4273-a266-8627aa962341" /> 
 
 <img width="563" height="390" alt="image" src="https://github.com/user-attachments/assets/f84364ee-e4f4-4d90-99af-db2c9fdb0140" />
@@ -728,11 +1162,27 @@ kubectl describe pods
 <img width="571" height="400" alt="image" src="https://github.com/user-attachments/assets/ba8bd0c1-b70d-4fbc-a44a-f8c7940c9c3b" />
 
 <img width="571" height="416" alt="image" src="https://github.com/user-attachments/assets/ca457530-d8df-4b8a-b8ec-5854fb856293" />
+=======
+```powershell
+git push origin main
+```
+>>>>>>> e1fcc4d (Improve microservices project documentation)
 
+![Git push](https://github.com/user-attachments/assets/d3c62cae-1f04-4625-aaf2-3b9351de3d57)
 
+HEAD
 -------------------------------------------------------------------- 
+=======
+Verify:
 
+```powershell
+git status
+```
+>>>>>>> e1fcc4d (Improve microservices project documentation)
 
+![Git repository status](https://github.com/user-attachments/assets/6cb19fd1-bf25-4f52-84b7-5847ac529d73)
+
+HEAD
 Phase 6 — Test the application 
 
 ============================================== 
@@ -803,3 +1253,105 @@ kubectl logs deployment/gateway-service
 
 ---------------------------------------
 
+=======
+---
+
+## 12. Project Workflow
+
+```text
+Developer
+   |
+   v
+Create Microservices
+   |
+   v
+Create Dockerfiles
+   |
+   v
+Configure Docker Compose
+   |
+   v
+Build and Run Containers
+   |
+   v
+Test APIs Through Gateway
+   |
+   v
+Verify Service Communication
+   |
+   v
+Capture Screenshots
+   |
+   v
+Update README
+   |
+   v
+Push Changes to GitHub
+   |
+   v
+Submit Project
+```
+
+---
+
+## 13. Current Project Status
+
+### Completed
+
+- Four Node.js microservices implemented.
+- Individual Dockerfiles created.
+- Docker Compose configuration created.
+- Shared bridge network configured.
+- Gateway routing implemented.
+- Docker Compose configuration validated.
+- Containers successfully launched during previous testing.
+- Gateway health endpoint tested.
+- User and Product API responses verified.
+- Order creation and retrieval tested.
+- Screenshots captured.
+- GitHub repository updated.
+
+### Current Environment Issue
+
+Docker Desktop currently causes Windows to become unresponsive during startup.
+
+Troubleshooting performed:
+
+- Updated WSL.
+- Confirmed Ubuntu distributions can execute commands.
+- Configured WSL memory and processor limits.
+- Restarted Windows.
+- Attempted Docker Desktop startup.
+- Observed complete system freeze and closed Docker Desktop.
+
+Further Docker runtime validation is temporarily pending resolution of this local environment issue.
+
+### Pending
+
+- Resolve Docker Desktop startup instability.
+- Revalidate all four services after recovery.
+- Verify container health and service communication.
+- Finalize submission.
+
+---
+
+## 14. Future Improvements
+
+- Deploy the microservices to Kubernetes.
+- Add health checks and resource limits.
+- Implement monitoring and centralized logging.
+- Improve service resilience and dependency handling.
+- Explore automated CI/CD deployment.
+
+---
+
+## Repository
+
+GitHub:
+
+https://github.com/Sandhyashree1812/Sandy-Microservices-Task
+
+---
+
+**Project:** Microservices Containerization Using Docker and Docker Compose
+>>>>>>> e1fcc4d (Improve microservices project documentation)
