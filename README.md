@@ -232,7 +232,7 @@ kubectl describe pods
 
 ![Kubernetes order endpoint](https://github.com/user-attachments/assets/0c4f8c59-fc31-42d9-af3c-5b3b0c2e6746)
 
-Ingress is an optional extension; include its configuration and validation here only if it has actually been completed.
+
 
 ## 8. Kubernetes Concepts Used
 
