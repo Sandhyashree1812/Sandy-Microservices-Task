@@ -71,14 +71,17 @@ Each service directory contains its application files and Dockerfile (including 
 
 ## 5. Docker Compose
 
-Run these commands from the `Microservices` directory:
-
-
+Run:
 cd C:\Users\sandy\Kubernetes-Assessment\Microservices
+
 docker --version
+
 docker compose config
+
 docker compose up --build -d
+
 docker compose ps
+
 
 
 The Compose configuration builds the four services, publishes ports 3000–3003 and connects them to the shared `microservices-network`. The Gateway depends on the User, Product and Order services.
