@@ -118,28 +118,28 @@ Ingress	                                        Optional HTTP routing into the c
 
 7. Project implementation phases
    
-1. Phase 1 ΓÇö Understand the existing application
+1. Phase 1 Understand the existing application
    Inspect the four microservices, endpoints, Dockerfiles, and dependencies.
 
-2. Phase 2 ΓÇö Environment setup
+2. Phase 2 Environment setup
    Start Docker Desktop, install Minikube, and verify Kubernetes.
    
-4. Phase 3 ΓÇö Docker images
+4. Phase 3 Docker images
    Build images for all four services and load them into Minikube.
    
-6. Phase 4 ΓÇö Kubernetes Deployments
+6. Phase 4 Kubernetes Deployments
    Create deployment manifests with replicas, labels, resources, environment variables and probes.
    
-8. Phase 5 ΓÇö Kubernetes Services
+8. Phase 5 Kubernetes Services
    Create ClusterIP Services and establish internal DNS-based communication.
    
-10. Phase 6 ΓÇö Deploy and validate
+10. Phase 6 Deploy and validate
    Apply YAML, inspect Pods, test health endpoints and gateway routes.
 
-12. Phase 7 ΓÇö Optional Ingress
+12. Phase 7 Optional Ingress
    Configure external routing if time and environment permit.
 
-14. Phase 8 ΓÇö Documentation and submission
+14. Phase 8 Documentation and submission
    README, screenshots, troubleshooting, and submission ZIP. 
 
 -------------------------------------------------------------------------------- 
@@ -147,35 +147,35 @@ Ingress	                                        Optional HTTP routing into the c
 8. Final deliverable structure
 
    Kubernetes-Assessment/
-Γöé
-Γö£ΓöÇΓöÇ Microservices/
-Γöé   Γö£ΓöÇΓöÇ user-service/
-Γöé   Γö£ΓöÇΓöÇ product-service/
-Γöé   Γö£ΓöÇΓöÇ order-service/
-Γöé   Γö£ΓöÇΓöÇ gateway-service/
-Γöé   ΓööΓöÇΓöÇ docker-compose.yml
-Γöé
-ΓööΓöÇΓöÇ submission/
-    Γö£ΓöÇΓöÇ deployments/
-    Γöé   Γö£ΓöÇΓöÇ user-deployment.yaml
-    Γöé   Γö£ΓöÇΓöÇ product-deployment.yaml
-    Γöé   Γö£ΓöÇΓöÇ order-deployment.yaml
-    Γöé   ΓööΓöÇΓöÇ gateway-deployment.yaml
-    Γöé
-    Γö£ΓöÇΓöÇ services/
-    Γöé   Γö£ΓöÇΓöÇ user-service.yaml
-    Γöé   Γö£ΓöÇΓöÇ product-service.yaml
-    Γöé   Γö£ΓöÇΓöÇ order-service.yaml
-    Γöé   ΓööΓöÇΓöÇ gateway-service.yaml
-    Γöé
-    Γö£ΓöÇΓöÇ ingress/
-    Γö£ΓöÇΓöÇ screenshots/
-    ΓööΓöÇΓöÇ README.md
+
+ Microservices/
+    user-service/
+    product-service/
+    order-service/
+    gateway-service/
+    docker-compose.yml
+
+ submission/
+     deployments/
+        user-deployment.yaml
+        product-deployment.yaml
+        order-deployment.yaml
+        gateway-deployment.yaml
+    
+   services/
+        user-service.yaml
+        product-service.yaml
+        order-service.yaml
+        gateway-service.yaml
+    
+
+     screenshots/
+     README.md
 
 
 --------------------------------------------------------
 
-Phase 1 ΓÇö Inspect the application 
+Phase 1 Inspect the application 
 
 ====================================
 
@@ -245,7 +245,7 @@ Why this phase? We verify that the application already exists and avoid rewritin
 
 ----------------------------------------------------------
 
-Phase 2 ΓÇö Environment setup 
+## Phase 2 Environment setup 
 
 =============================== 
 
@@ -284,28 +284,33 @@ Run: minikube version
 ---------------------------------------------
 
 . Start the cluster:
+Run:
 minikube start --driver=docker 
+
+<img width="629" height="332" alt="Screenshot 2026-12-07 171838" src="https://github.com/user-attachments/assets/6f7df6b3-c5ed-4caf-b1fd-0ad64d443dd5" />
 
 
 Verify:
 kubectl get nodes
 
+<img width="491" height="56" alt="Screenshot 2026-12-07 172037" src="https://github.com/user-attachments/assets/dcdfd05c-6482-47c5-98b1-130f5d98f647" />
+
 
 Expected node status: Ready.
 
+----------------------- 
 
 ## Gateway and Microservices Verification
 
 
   ============================================== 
   
-  Step 1 ΓÇö Port-forward Gateway
+  Step 1 Port-forward Gateway
   
   test Gateway-to-service communication:
   
   Open a second PowerShell window and run:
-  
-> kubectl port-forward svc/gateway-service 3003:3003  
+   kubectl port-forward svc/gateway-service 3003:3003  
   
   
   <img width="687" height="130" alt="image" 
@@ -317,7 +322,7 @@ src="https://github.com/user-attachments/assets/2fdb75fd-d13b-41fa-a156-6072bf7b
   
   -------------------------------------------------------------------- 
   
-  Step 2 ΓÇö Open a second PowerShell window
+  Step 2 Open a second PowerShell window
   
   
   Run:
@@ -345,7 +350,7 @@ src="https://github.com/user-attachments/assets/eee2e412-4824-4c8c-89f8-9c3494df
 src="https://github.com/user-attachments/assets/0c4f8c59-fc31-42d9-af3c-5b3b0c2e6746" />
   
   
-  These validate Gateway and backend connectivity. 
+Note:  These validate Gateway and backend connectivity. 
   
   
   ---------------------------------- 
@@ -364,21 +369,120 @@ src="https://github.com/user-attachments/assets/624fc02f-fc5f-4edb-940a-a6920a77
   <img width="409" height="114" alt="image" 
 src="https://github.com/user-attachments/assets/a2164e55-5f5c-4157-beee-5f9bbcc05797" /> 
 
+---------------------------------------- 
+
+Run: docker build -t user-service:1.0 ./user-service 
+
+
+<img width="620" height="353" alt="Screenshot 2026-12-07 172638" src="https://github.com/user-attachments/assets/d797f420-5822-4341-956b-0e1b25e0461e" />
+
+
+Run: docker build -t product-service:1.0 ./product-service 
+
+<img width="646" height="359" alt="Screenshot 2026-12-07 172742" src="https://github.com/user-attachments/assets/08223a9d-b16f-4464-8b01-a2e3fbdf9ee7" />
+
+Run: docker build -t order-service:1.0 ./order-service 
+
+
+<img width="629" height="355" alt="Screenshot 2026-12-07 172912" src="https://github.com/user-attachments/assets/ca9a8eec-2942-4e27-8675-664f201d7b54" />
+
+
+Run: docker build -t gateway-service:1.0 ./gateway-service 
+
+<img width="639" height="359" alt="Screenshot 2026-12-07 172957" src="https://github.com/user-attachments/assets/b60a663e-454a-4e56-a767-d4f1af530c0a" />
+
+Load images:
+
+<img width="565" height="88" alt="Screenshot 2026-12-07 173557" src="https://github.com/user-attachments/assets/d44ea110-950c-40ae-bbca-ccd461da20d3" />
+
+<img width="539" height="222" alt="Screenshot 2026-12-07 173707" src="https://github.com/user-attachments/assets/b77d3419-5acc-49da-8510-9cea0cede403" />
+
+Creating folders:
+
+<img width="584" height="142" alt="Screenshot 2026-12-07 174457" src="https://github.com/user-attachments/assets/d3541a62-cecd-4fc7-bcc8-d60b12305939" />
+
+
+<img width="565" height="137" alt="Screenshot 2026-12-07 174526" src="https://github.com/user-attachments/assets/2b6baec5-7be2-4f00-9b2e-61754f807a6c" /> 
+
+<img width="581" height="172" alt="Screenshot 2026-12-07 174609" src="https://github.com/user-attachments/assets/719808b5-0c09-49dd-96b1-f9cf82621dcd" /> 
+
+adding confg details to deployments.yaml and services.yaml:
+
+<img width="505" height="208" alt="Screenshot 2026-12-07 175108" src="https://github.com/user-attachments/assets/70f222fe-6698-46b5-8acc-8dc923c1f28a" />
+
+<img width="531" height="368" alt="Screenshot 2026-12-07 175147" src="https://github.com/user-attachments/assets/c8a47a82-bdc7-4dd0-bb37-444de44d86b8" />
+
+
 
 
 ## Kubernetes Deployment Verification
 
 ### Apply Kubernetes manifests
-```powershell
-kubectl apply -f .\submission\deployments\deployments.yaml
-kubectl apply -f .\submission\services\services.yaml
-```
+
+Run: kubectl apply -f .\submission\deployments\deployments.yaml 
+
+
+
+<img width="539" height="82" alt="Screenshot 2026-12-07 175258" src="https://github.com/user-attachments/assets/cebf0e36-775e-4641-b663-3c3fb2ef0796" />
+
+
+Run: kubectl apply -f .\submission\services\services.yaml
+
+
+<img width="506" height="107" alt="Screenshot 2026-12-07 175229" src="https://github.com/user-attachments/assets/88a73f66-cda1-456b-bac3-d90ac327136f" /> 
+
+
+-------------------------------------------------- 
 
 ### Verify Kubernetes resources
-```powershell
-kubectl get nodes
-kubectl get deployments
-kubectl get pods -o wide
-kubectl get services
+
+Run: kubectl get pods 
+
+<img width="455" height="83" alt="Screenshot 2026-12-07 175531" src="https://github.com/user-attachments/assets/93377816-f21a-40bd-93fe-dba946d59cad" /> 
+
+
+Run: kubectl get deployments
+
+<img width="476" height="82" alt="Screenshot 2026-12-07 175427" src="https://github.com/user-attachments/assets/ab7bdbf2-9556-4ffc-983e-1772b4208ec3" />
+
+Run: kubectl get pods -o wide
+
+<img width="602" height="171" alt="Screenshot 2026-12-07 181816" src="https://github.com/user-attachments/assets/785c5321-6aff-4f4e-a1bc-9fb72d9cecd4" />
+
+Run: kubectl get services
+
+<img width="505" height="109" alt="Screenshot 2026-12-07 175557" src="https://github.com/user-attachments/assets/90f02fb8-10b5-4b9d-abed-a58931c67145" />  
+
+
+---------------------------------------- 
+
+
+Run: kubectl describe pods
+
+Note: This output is very long
+
+<img width="611" height="422" alt="Screenshot 2026-12-07 180440" src="https://github.com/user-attachments/assets/e143413f-ae92-4083-82b8-d56bb33db861" />
+
+<img width="565" height="415" alt="Screenshot 2026-12-07 180604" src="https://github.com/user-attachments/assets/a70b2700-1fb6-45ca-8e23-a6b7340b32a0" />
+
+<img width="563" height="390" alt="Screenshot 2026-12-07 180622" src="https://github.com/user-attachments/assets/9813a11d-1458-40c6-9927-622d7ad1e9bb" />
+
+<img width="577" height="389" alt="Screenshot 2026-12-07 180640" src="https://github.com/user-attachments/assets/eae6ca67-3b20-4beb-a563-d1661cd3703f" />
+
+<img width="569" height="403" alt="Screenshot 2026-12-07 180703" src="https://github.com/user-attachments/assets/216bd441-ff4f-4e0c-9742-221eb8a34d49" /> 
+<img width="562" height="410" alt="Screenshot 2026-12-07 180724" src="https://github.com/user-attachments/assets/4554ca94-ca1e-46ce-a794-5ebc6a8c428c" />
+
+<img width="611" height="362" alt="Screenshot 2026-12-07 180751" src="https://github.com/user-attachments/assets/9dbd3a0a-0942-4e6a-b113-c6acccb5f9f1" /> 
+
+<img width="422" height="410" alt="Screenshot 2026-12-07 180814" src="https://github.com/user-attachments/assets/2ca5eee7-8667-43f1-adb8-d3988bb8a07b" />
+
+<img width="571" height="400" alt="Screenshot 2026-12-07 180821" src="https://github.com/user-attachments/assets/2a07b1a8-6996-4e15-9529-4327e440efdf" />
+
+<img width="571" height="416" alt="Screenshot 2026-12-07 180846" src="https://github.com/user-attachments/assets/6859f00e-f0a3-4cfd-9278-20047a0260b6" />
+
+--------------------------------------------------------------------
+
+
 kubectl logs deployment/gateway-service
-```
+
+<img width="467" height="50" alt="Screenshot 2026-12-07 181945" src="https://github.com/user-attachments/assets/b5f69180-9c41-4f3a-b0a7-490f98dfaf09" />
