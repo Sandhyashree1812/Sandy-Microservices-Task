@@ -233,16 +233,15 @@ curl.exe http://localhost:3003/health
 curl.exe http://localhost:3003/api/users
 curl.exe http://localhost:3003/api/products
 curl.exe http://localhost:3003/api/orders
-```
 
-Inspect resources and Gateway logs:
 
-```powershell
+
+
 kubectl get pods -o wide
 kubectl get services
 kubectl logs deployment/gateway-service
 kubectl describe pods
-```
+
 
 ![Gateway port forward](https://github.com/user-attachments/assets/2fdb75fd-d13b-41fa-a156-6072bf7ba325)
 
@@ -290,29 +289,16 @@ kubectl describe pods
 - Kubernetes manifests for Deployments and ClusterIP Services.
 - Minikube cluster and deployment/test steps documented with screenshots.
 
-### Environment caveat
-
-Docker Desktop has previously caused the Windows system to become unresponsive during startup. WSL was updated and Ubuntu command execution verified; WSL resource limits were adjusted and a restart attempted. Runtime revalidation after resolving the Docker Desktop freeze remains advisable. Do not describe fresh validation as complete until it has been rerun successfully on the current machine.
 
 ## 11. GitHub
 
 Repository: https://github.com/Sandhyashree1812/Sandy-Microservices-Task
 
-Typical Git workflow:
-
-```powershell
 git status
 git add README.md
 git commit -m "Update project documentation"
 git push origin main
-```
 
-## 12. Future Enhancements
-
-- Configure and validate Ingress if required.
-- Add monitoring and centralized logging.
-- Improve resilience and dependency handling.
-- Add automated CI/CD deployment.
 
 ---
 
