@@ -198,6 +198,8 @@ Step 3: Verify application files
 Run:
 Get-ChildItem user-service 
 
+Note:
+This command lists the project directories and files. It helps identify the individual microservices and understand the existing application structure before deployment.
 
 <img width="560" height="198" alt="image" src="https://github.com/user-attachments/assets/de06dc26-ee64-4867-89af-a3bcfbe9d61a" />
 
@@ -257,12 +259,19 @@ Run: docker ps
 
 <img width="410" height="62" alt="image" src="https://github.com/user-attachments/assets/6d25a3b7-96c8-4de5-b7ea-205a8f1acf09" />
 
+Note:
+This command verifies that Docker Desktop is running and that the Docker engine is accessible. Docker is required to build and run the container images used by the microservices and Minikube environment.
+
 -----------------------------------------
 
 . Then check:
 Run: minikube version 
 
-<img width="613" height="131" alt="image" src="https://github.com/user-attachments/assets/f9ddc3d9-9f0e-4b08-9d43-ea02223e741d" />
+<img width="613" height="131" alt="image" src="https://github.com/user-attachments/assets/f9ddc3d9-9f0e-4b08-9d43-ea02223e741d" /> 
+
+Note:
+This command checks whether Minikube is installed and displays its installed version. Minikube provides a local Kubernetes cluster for development and testing without requiring a cloud-based Kubernetes environment.
+
 
 ------------------------------------------- 
 
@@ -289,9 +298,17 @@ minikube start --driver=docker
 
 <img width="629" height="332" alt="Screenshot 2026-12-07 171838" src="https://github.com/user-attachments/assets/6f7df6b3-c5ed-4caf-b1fd-0ad64d443dd5" />
 
+Note:
+This command starts a local Kubernetes cluster using Docker as its driver. It creates the environment in which the microservices will be deployed and managed. 
+
+------------------------------
 
 Verify:
-kubectl get nodes
+Run:kubectl get nodes
+
+Note:
+This command verifies that Kubernetes is accessible and that the cluster node is ready to accept workloads. A Ready status indicates that the node is operational. 
+
 
 <img width="491" height="56" alt="Screenshot 2026-12-07 172037" src="https://github.com/user-attachments/assets/dcdfd05c-6482-47c5-98b1-130f5d98f647" />
 
@@ -304,6 +321,12 @@ Expected node status: Ready.
 
 
   ============================================== 
+
+Note: Gateway API requests
+
+The /api/users, /api/products, and /api/orders requests validate that the Gateway can route requests to the appropriate backend services and return their responses. This verifies application-level communication rather than merely confirming that the Kubernetes resources exist. 
+
+---------------------------------------------------- 
   
   Step 1 Port-forward Gateway
   
@@ -318,7 +341,8 @@ src="https://github.com/user-attachments/assets/2fdb75fd-d13b-41fa-a156-6072bf7b
   
   
   Note: keep this terminal open and running. 
-  
+
+  Note: This command forwards traffic from local port 3003 to port 3003 on the Gateway Service. It enables testing the application from the local machine without requiring an external load balancer.
   
   -------------------------------------------------------------------- 
   
@@ -330,7 +354,11 @@ src="https://github.com/user-attachments/assets/2fdb75fd-d13b-41fa-a156-6072bf7b
   
   <img width="489" height="36" alt="image" 
 src="https://github.com/user-attachments/assets/93a6e988-fe41-4742-ab70-da7d44e126b6" />
-  
+
+  Note:
+  This command sends a request to the Gateway health endpoint. A successful response confirms that the Gateway is reachable and responding to HTTP requests. 
+
+  ----------------------------------- 
   
   curl.exe http://localhost:3003/api/users 
   
@@ -373,6 +401,8 @@ src="https://github.com/user-attachments/assets/a2164e55-5f5c-4157-beee-5f9bbcc0
 
 Run: docker build -t user-service:1.0 ./user-service 
 
+Note:
+This command builds a Docker image for the User Service and assigns it the tag user-service:1.0. The same process is followed for Product, Order, and Gateway services so that each microservice can be packaged and deployed independently.
 
 <img width="620" height="353" alt="Screenshot 2026-12-07 172638" src="https://github.com/user-attachments/assets/d797f420-5822-4341-956b-0e1b25e0461e" />
 
@@ -391,7 +421,10 @@ Run: docker build -t gateway-service:1.0 ./gateway-service
 
 <img width="639" height="359" alt="Screenshot 2026-12-07 172957" src="https://github.com/user-attachments/assets/b60a663e-454a-4e56-a767-d4f1af530c0a" />
 
-Load images:
+Loading Docker images into Minikube:
+
+Note:
+The images are made available to the Minikube environment so that Kubernetes can use them when creating the application Pods. This is important when using locally built images instead of pulling them from a public image registry.
 
 <img width="565" height="88" alt="Screenshot 2026-12-07 173557" src="https://github.com/user-attachments/assets/d44ea110-950c-40ae-bbca-ccd461da20d3" />
 
@@ -421,13 +454,16 @@ adding confg details to deployments.yaml and services.yaml:
 
 Run: kubectl apply -f .\submission\deployments\deployments.yaml 
 
-
+Note:
+This command applies the Deployment configuration to Kubernetes. Deployments define the desired application state, including container images, replicas, labels, resource requirements, and health probes where configured. Kubernetes then creates and manages the corresponding Pods.
 
 <img width="539" height="82" alt="Screenshot 2026-12-07 175258" src="https://github.com/user-attachments/assets/cebf0e36-775e-4641-b663-3c3fb2ef0796" />
 
 
 Run: kubectl apply -f .\submission\services\services.yaml
 
+Note:
+This command creates the Kubernetes Services that provide stable network access to the microservices. Services allow application components to communicate without depending on individual Pod IP addresses.
 
 <img width="506" height="107" alt="Screenshot 2026-12-07 175229" src="https://github.com/user-attachments/assets/88a73f66-cda1-456b-bac3-d90ac327136f" /> 
 
@@ -438,18 +474,35 @@ Run: kubectl apply -f .\submission\services\services.yaml
 
 Run: kubectl get pods 
 
+Note: 
+This command displays the Pods created by Kubernetes and their current status. It is used to confirm whether the application workloads have started successfully.
+
 <img width="455" height="83" alt="Screenshot 2026-12-07 175531" src="https://github.com/user-attachments/assets/93377816-f21a-40bd-93fe-dba946d59cad" /> 
 
+-------------------------------------------------
 
 Run: kubectl get deployments
 
+Note: 
+This command displays the Deployments and their desired and available replica counts. It helps verify whether Kubernetes has created the application instances according to the configured specification.
+
+
 <img width="476" height="82" alt="Screenshot 2026-12-07 175427" src="https://github.com/user-attachments/assets/ab7bdbf2-9556-4ffc-983e-1772b4208ec3" />
 
+------------------------------------ 
+
 Run: kubectl get pods -o wide
+
+Note: 
+This command provides additional Pod details, including node placement and IP addresses. It helps with troubleshooting and understanding how workloads are scheduled in the cluster. 
+
 
 <img width="602" height="171" alt="Screenshot 2026-12-07 181816" src="https://github.com/user-attachments/assets/785c5321-6aff-4f4e-a1bc-9fb72d9cecd4" />
 
 Run: kubectl get services
+
+Note:
+This command lists the Kubernetes Services, their types, cluster IP addresses, and exposed ports. It verifies that service discovery and networking resources have been configured.
 
 <img width="505" height="109" alt="Screenshot 2026-12-07 175557" src="https://github.com/user-attachments/assets/90f02fb8-10b5-4b9d-abed-a58931c67145" />  
 
@@ -457,7 +510,10 @@ Run: kubectl get services
 ---------------------------------------- 
 
 
-Run: kubectl describe pods
+Run: kubectl describe pods 
+
+Note:
+This command provides detailed information about Pods, including their configuration, conditions, events, and container status. It is useful for diagnosing scheduling issues, startup failures, and other deployment problems.
 
 Note: This output is very long
 
@@ -486,3 +542,57 @@ Note: This output is very long
 kubectl logs deployment/gateway-service
 
 <img width="467" height="50" alt="Screenshot 2026-12-07 181945" src="https://github.com/user-attachments/assets/b5f69180-9c41-4f3a-b0a7-490f98dfaf09" />
+
+Note:
+This command displays the Gateway container logs. It helps verify application startup and inspect requests or errors during service communication and troubleshooting. 
+
+------------------------------------------------------- 
+
+Assignment Summary and Outcome
+
+================================= 
+
+This assignment extended the original Docker-based microservices application by introducing Kubernetes orchestration using Minikube.
+
+The existing Node.js application consists of four independent microservices: User Service, Product Service, Order Service, and Gateway Service. Instead of relying only on Docker Compose to run the application, the services were prepared for deployment and management within a local Kubernetes cluster.  
+
+-----------------------
+
+Learning Outcomes:
+
+Through this assignment, we gained practical experience in container orchestration, Kubernetes resource management, Deployment and Service configuration, application networking, health verification, and troubleshooting.
+
+The project demonstrates the transition from running containerized microservices with Docker to deploying and managing them through Kubernetes. It also provides a foundation for further improvements such as replica scaling, rolling updates, and external traffic routing using Ingress.
+
+====================================================== 
+
+Notes:
+What We Achieved:
+
+Reviewed and understood the existing microservices architecture, service responsibilities, ports, and API endpoints.
+
+Verified the Docker environment and configured Minikube as a local Kubernetes development cluster.
+
+Built Docker images for the four microservices.
+
+Made the application images available to the Minikube environment.
+
+Created Kubernetes Deployment and Service manifests to define and manage the application workloads.
+
+Configured Kubernetes resources to support application deployment, service discovery, and internal communication.
+
+Applied Kubernetes manifests and inspected the resulting Pods, Deployments, and Services.
+
+Used Kubernetes commands to examine workload status and troubleshoot application resources.
+
+Exposed the Gateway locally using port-forwarding for application verification.
+
+Tested the Gateway health endpoint and the User, Product, and Order API routes.
+
+Documented the implementation steps and validation results using screenshots and command outputs.
+
+===================================  
+
+Conclusion
+
+The assignment successfully demonstrates the deployment workflow and verification of a multi-service application in a local Kubernetes environment. It reinforces how Kubernetes provides a structured approach to managing containerized applications, supporting service discovery, workload management, and operational visibility beyond standalone container execution.
