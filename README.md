@@ -147,30 +147,30 @@ Ingress	                                        Optional HTTP routing into the c
 8. Final deliverable structure
 
    Kubernetes-Assessment/
-Γöé
-Γö£ΓöÇΓöÇ Microservices/
-Γöé   Γö£ΓöÇΓöÇ user-service/
-Γöé   Γö£ΓöÇΓöÇ product-service/
-Γöé   Γö£ΓöÇΓöÇ order-service/
-Γöé   Γö£ΓöÇΓöÇ gateway-service/
-Γöé   ΓööΓöÇΓöÇ docker-compose.yml
-Γöé
-ΓööΓöÇΓöÇ submission/
-    Γö£ΓöÇΓöÇ deployments/
-    Γöé   Γö£ΓöÇΓöÇ user-deployment.yaml
-    Γöé   Γö£ΓöÇΓöÇ product-deployment.yaml
-    Γöé   Γö£ΓöÇΓöÇ order-deployment.yaml
-    Γöé   ΓööΓöÇΓöÇ gateway-deployment.yaml
-    Γöé
-    Γö£ΓöÇΓöÇ services/
-    Γöé   Γö£ΓöÇΓöÇ user-service.yaml
-    Γöé   Γö£ΓöÇΓöÇ product-service.yaml
-    Γöé   Γö£ΓöÇΓöÇ order-service.yaml
-    Γöé   ΓööΓöÇΓöÇ gateway-service.yaml
-    Γöé
-    Γö£ΓöÇΓöÇ ingress/
-    Γö£ΓöÇΓöÇ screenshots/
-    ΓööΓöÇΓöÇ README.md
+
+ Microservices/
+    user-service/
+    product-service/
+    order-service/
+    gateway-service/
+    docker-compose.yml
+
+ submission/
+     deployments/
+        user-deployment.yaml
+        product-deployment.yaml
+        order-deployment.yaml
+        gateway-deployment.yaml
+    
+     services/
+        user-service.yaml
+        product-service.yaml
+        order-service.yaml
+        gateway-service.yaml
+    
+     ingress/
+     screenshots/
+     README.md
 
 
 --------------------------------------------------------
