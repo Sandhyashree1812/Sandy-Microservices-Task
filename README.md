@@ -73,13 +73,13 @@ Each service directory contains its application files and Dockerfile (including 
 
 Run these commands from the `Microservices` directory:
 
-```powershell
+
 cd C:\Users\sandy\Kubernetes-Assessment\Microservices
 docker --version
 docker compose config
 docker compose up --build -d
 docker compose ps
-```
+
 
 The Compose configuration builds the four services, publishes ports 3000–3003 and connects them to the shared `microservices-network`. The Gateway depends on the User, Product and Order services.
 
@@ -91,26 +91,30 @@ The Compose configuration builds the four services, publishes ports 3000–3003 
 
 Check containers:
 
-```powershell
+Run:
 docker compose ps
-```
 
-Stop the Compose application when finished:
+<img width="410" height="62" alt="Screenshot 2026-12-07 160803" src="https://github.com/user-attachments/assets/41a0e318-bfd3-45bd-a893-fd6425353856" />
 
-```powershell
+
+
+Note: Stop the Compose application when finished:
+
+Run:
 docker compose down
-```
+
+-----------------------------
 
 ## 6. API Checks
 
 With the Compose services running, use a browser or PowerShell:
 
-```powershell
+Run:
 Invoke-RestMethod http://localhost:3003/health
 Invoke-RestMethod http://localhost:3003/api/users
 Invoke-RestMethod http://localhost:3003/api/products
 Invoke-RestMethod http://localhost:3003/api/orders
-```
+
 
 Direct service URLs are also available at `http://localhost:3000/users`, `http://localhost:3001/products` and `http://localhost:3002/orders`.
 
