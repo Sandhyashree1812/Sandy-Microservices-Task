@@ -118,28 +118,28 @@ Ingress	                                        Optional HTTP routing into the c
 
 7. Project implementation phases
    
-1. Phase 1 ΓÇö Understand the existing application
+1. Phase 1 Understand the existing application
    Inspect the four microservices, endpoints, Dockerfiles, and dependencies.
 
-2. Phase 2 ΓÇö Environment setup
+2. Phase 2 Environment setup
    Start Docker Desktop, install Minikube, and verify Kubernetes.
    
-4. Phase 3 ΓÇö Docker images
+4. Phase 3 Docker images
    Build images for all four services and load them into Minikube.
    
-6. Phase 4 ΓÇö Kubernetes Deployments
+6. Phase 4 Kubernetes Deployments
    Create deployment manifests with replicas, labels, resources, environment variables and probes.
    
-8. Phase 5 ΓÇö Kubernetes Services
+8. Phase 5 Kubernetes Services
    Create ClusterIP Services and establish internal DNS-based communication.
    
-10. Phase 6 ΓÇö Deploy and validate
+10. Phase 6 Deploy and validate
    Apply YAML, inspect Pods, test health endpoints and gateway routes.
 
-12. Phase 7 ΓÇö Optional Ingress
+12. Phase 7 Optional Ingress
    Configure external routing if time and environment permit.
 
-14. Phase 8 ΓÇö Documentation and submission
+14. Phase 8 Documentation and submission
    README, screenshots, troubleshooting, and submission ZIP. 
 
 -------------------------------------------------------------------------------- 
@@ -175,7 +175,7 @@ Ingress	                                        Optional HTTP routing into the c
 
 --------------------------------------------------------
 
-Phase 1 ΓÇö Inspect the application 
+Phase 1 Inspect the application 
 
 ====================================
 
@@ -245,7 +245,7 @@ Why this phase? We verify that the application already exists and avoid rewritin
 
 ----------------------------------------------------------
 
-Phase 2 ΓÇö Environment setup 
+Phase 2 Environment setup 
 
 =============================== 
 
@@ -299,7 +299,7 @@ Expected node status: Ready.
 
   ============================================== 
   
-  Step 1 ΓÇö Port-forward Gateway
+  Step 1 Port-forward Gateway
   
   test Gateway-to-service communication:
   
@@ -317,7 +317,7 @@ src="https://github.com/user-attachments/assets/2fdb75fd-d13b-41fa-a156-6072bf7b
   
   -------------------------------------------------------------------- 
   
-  Step 2 ΓÇö Open a second PowerShell window
+  Step 2 Open a second PowerShell window
   
   
   Run:
